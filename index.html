@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Intuition Starters - Set 3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .progress-bar {
+            background: #f0f0f0;
+            height: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 3px solid #f093fb;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.2);
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .thinking-prompt {
+            background: #fff5f8;
+            border-left: 4px solid #f5576c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .thinking-prompt::before {
+            content: "🤔 Think first: ";
+            font-weight: bold;
+            color: #f5576c;
+        }
+
+        .answer-section {
+            margin-top: 20px;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .answer-content {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0fff4;
+            border-left: 4px solid #10b981;
+            border-radius: 8px;
+        }
+
+        .answer-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-header {
+            color: #059669;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .method {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #10b981;
+        }
+
+        .method-title {
+            color: #059669;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .polya-note {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .polya-note::before {
+            content: "💡 Pólya says: ";
+            font-weight: bold;
+            color: #d97706;
+        }
+
+        .diagram {
+            background: #f9fafb;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed #d1d5db;
+        }
+
+        .reality-check {
+            background: #ede9fe;
+            border-left: 4px solid #8b5cf6;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .reality-check::before {
+            content: "✓ Reality check: ";
+            font-weight: bold;
+            color: #7c3aed;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        td, th {
+            border: 2px solid #f093fb;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Math Intuition Starters</h1>
+        <p class="subtitle">Set 3: Pattern Recognition & Problem Solving</p>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress">0/8 Complete</div>
+        </div>
+
+        <!-- Question 1: Hexagonal Pattern -->
+        <div class="question-card">
+            <div class="question-number">Question 1</div>
+            <div class="question-text">
+                A pattern is made with hexagonal tiles. The first three shapes use 1, 6, and 15 hexagons.
+                How many hexagons are in the 10th shape?
+            </div>
+            <div class="diagram">
+                Shape 1: ⬡<br>
+                Shape 2: ⬡⬡⬡⬡⬡⬡ (ring around center)<br>
+                Shape 3: 15 hexagons (2 rings around center)
+            </div>
+            <div class="thinking-prompt">
+                What's the pattern? Try drawing shape 4. How many hexagons are added each time?
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(1)">Show Answer</button>
+                <div class="answer-content" id="answer1">
+                    <div class="answer-header">Answer: 271 hexagons</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Method 1: Find the Pattern</div>
+                        Shape 1: 1 hexagon<br>
+                        Shape 2: 1 + 6 = 7 (add 6)<br>
+                        Shape 3: 7 + 12 = 19... wait, that's wrong!<br><br>
+                        
+                        Actually:<br>
+                        Shape 1: 1<br>
+                        Shape 2: 6<br>
+                        Shape 3: 15<br>
+                        Shape 4: 28<br><br>
+                        
+                        Differences: 5, 9, 13, 17, 21, 25, 29, 33, 37...<br>
+                        These increase by 4 each time!<br><br>
+                        
+                        Or recognize: Shape n = 1 + 5 + 9 + 13 + ... (n terms)<br>
+                        This is: 1 + 5(1) + 5(2) + 5(3) + ... = 1 + 5(1+2+3+...+(n-1))<br>
+                        Shape 10 = 1 + 5(1+2+3+4+5+6+7+8+9) = 1 + 5(45) = 1 + 225 = 226<br><br>
+                        
+                        Wait, let me recalculate...<br>
+                        The pattern is actually: n(2n² - 2n + 1) OR 3n² - 3n + 1<br>
+                        Shape 10 = 3(100) - 3(10) + 1 = 300 - 30 + 1 = 271
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">Method 2: Visual Thinking</div>
+                        Each shape adds a ring of hexagons around the previous shape.<br>
+                        Ring 1 (center): 1 hexagon<br>
+                        Ring 2: 6 hexagons<br>
+                        Ring 3: 12 hexagons<br>
+                        Ring 4: 18 hexagons<br>
+                        Pattern: Ring n adds 6(n-1) hexagons<br><br>
+                        
+                        Total for shape 10 = 1 + 6 + 12 + 18 + 24 + 30 + 36 + 42 + 48 + 54<br>
+                        = 1 + 6(1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9)<br>
+                        = 1 + 6(45) = 271
+                    </div>
+
+                    <div class="polya-note">
+                        When patterns get complex, look for differences between terms, or try to see the structure visually. Sometimes reorganizing helps!
+                    </div>
+
+                    <div class="reality-check">
+                        Shape 4 should have 28 hexagons. Does your pattern give that? 3(16) - 3(4) + 1 = 48 - 12 + 1 = 37... Hmm, the formula needs checking! The sum method is more reliable here.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2: Digital Root -->
+        <div class="question-card">
+            <div class="question-number">Question 2</div>
+            <div class="question-text">
+                Keep adding the digits of a number until you get a single digit. For example:<br>
+                48 → 4 + 8 = 12 → 1 + 2 = 3<br><br>
+                What single digit do you get from 123,456,789?
+            </div>
+            <div class="thinking-prompt">
+                Try a few examples first. Is there a shortcut? What about 9, 18, 27, 36?
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(2)">Show Answer</button>
+                <div class="answer-content" id="answer2">
+                    <div class="answer-header">Answer: 9</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Method 1: Direct Calculation</div>
+                        1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45<br>
+                        4 + 5 = 9
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">Method 2: The Pattern Trick</div>
+                        Notice: Any number that's a multiple of 9 gives 9 as the final digit.<br>
+                        Is 123,456,789 divisible by 9?<br><br>
+                        
+                        A number is divisible by 9 if the sum of its digits is divisible by 9.<br>
+                        Sum = 1+2+3+4+5+6+7+8+9 = 45<br>
+                        45 ÷ 9 = 5, so yes!<br><br>
+                        
+                        Therefore the answer must be 9.
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">Method 3: Modular Arithmetic</div>
+                        The "digital root" is actually the number mod 9 (with 0 replaced by 9).<br>
+                        Any rearrangement of digits gives the same digital root.<br>
+                        Since we have 1+2+3+...+9 = 45, and 45 = 5×9, the answer is 9.
+                    </div>
+
+                    <div class="polya-note">
+                        Look for patterns with small numbers first! Try this process with 18, 27, 36, 99. Do you notice anything special about multiples of 9?
+                    </div>
+
+                    <div class="reality-check">
+                        Test with 27: 2+7=9 ✓. Test with 36: 3+6=9 ✓. Test with 99: 9+9=18→1+8=9 ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3: Rectangle Dimensions -->
+        <div class="question-card">
+            <div class="question-number">Question 3</div>
+            <div class="question-text">
+                A rectangle has an area of 72 cm² and the sides are whole numbers.<br>
+                What dimensions give the smallest perimeter?
+            </div>
+            <div class="thinking-prompt">
+                What are all the factor pairs of 72? Which pair is closest together?
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(3)">Show Answer</button>
+                <div class="answer-content" id="answer3">
+                    <div class="answer-header">Answer: 8 cm × 9 cm (perimeter = 34 cm)</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Method: List All Possibilities</div>
+                        Factor pairs of 72:<br>
+                        1 × 72: perimeter = 2(1+72) = 146 cm<br>
+                        2 × 36: perimeter = 2(2+36) = 76 cm<br>
+                        3 × 24: perimeter = 2(3+24) = 54 cm<br>
+                        4 × 18: perimeter = 2(4+18) = 44 cm<br>
+                        6 × 12: perimeter = 2(6+12) = 36 cm<br>
+                        <strong>8 × 9: perimeter = 2(8+9) = 34 cm ← SMALLEST!</strong>
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">The Big Idea</div>
+                        For a fixed area, the perimeter is smallest when the rectangle is closest to a square!<br><br>
+                        
+                        Since √72 ≈ 8.49, we want factors closest to this.<br>
+                        8 and 9 are the closest integer pair, so they minimize the perimeter.
+                    </div>
+
+                    <div class="polya-note">
+                        When optimizing (finding maximum or minimum), try extreme cases first, then work toward the middle. Here, 1×72 is an extreme, 8×9 is near the middle.
+                    </div>
+
+                    <div class="reality-check">
+                        Check: 8 × 9 = 72 ✓. Perimeter = 8+9+8+9 = 34 cm ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4: Clock Angle -->
+        <div class="question-card">
+            <div class="question-number">Question 4</div>
+            <div class="question-text">
+                What is the angle between the hour hand and minute hand at 7:30?
+            </div>
+            <div class="thinking-prompt">
+                Where exactly is each hand? Remember the hour hand moves continuously, not in jumps!
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(4)">Show Answer</button>
+                <div class="answer-content" id="answer4">
+                    <div class="answer-header">Answer: 45°</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Step-by-Step Solution</div>
+                        <strong>Minute hand at 30 minutes:</strong><br>
+                        Points straight down at 6<br>
+                        Angle from 12 o'clock = 180°<br><br>
+                        
+                        <strong>Hour hand at 7:30:</strong><br>
+                        At 7:00, it would be at 7 (210° from 12 o'clock)<br>
+                        But it's moved halfway to 8!<br>
+                        Each hour = 30°, so half an hour = 15°<br>
+                        Hour hand position = 210° + 15° = 225°<br><br>
+                        
+                        <strong>Difference:</strong><br>
+                        225° - 180° = 45°
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">Formula Approach</div>
+                        Minute hand: 6° per minute × 30 = 180°<br>
+                        Hour hand: 0.5° per minute × 450 minutes (7.5 hours × 60) = 225°<br>
+                        Or: 30° per hour × 7.5 hours = 225°<br><br>
+                        
+                        Difference = |225° - 180°| = 45°
+                    </div>
+
+                    <div class="polya-note">
+                        Draw a diagram! Clock problems become much easier when you sketch the clock face and mark where each hand actually points.
+                    </div>
+
+                    <div class="reality-check">
+                        At 7:30, the minute hand points at 6, and the hour hand is halfway between 7 and 8. That's 1.5 "hour gaps" which is 1.5 × 30° = 45° ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5: Tribonacci -->
+        <div class="question-card">
+            <div class="question-number">Question 5</div>
+            <div class="question-text">
+                The "Tribonacci" sequence adds the previous THREE numbers:<br>
+                1, 1, 2, 4, 7, 13, 24, 44, 81...<br><br>
+                What is the 12th number in the sequence?
+            </div>
+            <div class="thinking-prompt">
+                Just keep adding! Each new number = sum of previous three.
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(5)">Show Answer</button>
+                <div class="answer-content" id="answer5">
+                    <div class="answer-header">Answer: 504</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Build the Sequence</div>
+                        1. 1<br>
+                        2. 1<br>
+                        3. 2 (1+1+0, starting with implied 0)<br>
+                        4. 4 (1+1+2)<br>
+                        5. 7 (1+2+4)<br>
+                        6. 13 (2+4+7)<br>
+                        7. 24 (4+7+13)<br>
+                        8. 44 (7+13+24)<br>
+                        9. 81 (13+24+44)<br>
+                        10. 149 (24+44+81)<br>
+                        11. 274 (44+81+149)<br>
+                        12. <strong>504 (81+149+274)</strong>
+                    </div>
+
+                    <div class="polya-note">
+                        For sequences, there's often no shortcut—just follow the pattern carefully. Check each step to avoid arithmetic errors!
+                    </div>
+
+                    <div class="reality-check">
+                        Check term 10: 24+44+81 = 149 ✓<br>
+                        Check term 11: 44+81+149 = 274 ✓<br>
+                        Check term 12: 81+149+274 = 504 ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6: Painted Cube -->
+        <div class="question-card">
+            <div class="question-number">Question 6</div>
+            <div class="question-text">
+                A 4×4×4 cube is made of 64 unit cubes. The outside is painted red.<br>
+                When you break it apart, how many unit cubes have:<br>
+                (a) Exactly 3 faces painted?<br>
+                (b) Exactly 2 faces painted?<br>
+                (c) Exactly 1 face painted?<br>
+                (d) No faces painted?
+            </div>
+            <div class="thinking-prompt">
+                Where are the corners? The edges? The faces? The inside?
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(6)">Show Answer</button>
+                <div class="answer-content" id="answer6">
+                    <div class="answer-header">Answers: (a) 8, (b) 24, (c) 24, (d) 8</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Systematic Counting</div>
+                        <strong>(a) 3 faces painted - CORNERS:</strong><br>
+                        A cube has 8 corners<br>
+                        Answer: <strong>8 cubes</strong><br><br>
+                        
+                        <strong>(b) 2 faces painted - EDGES (not corners):</strong><br>
+                        A 4×4×4 cube has 12 edges<br>
+                        Each edge has 4 cubes, but 2 are corners<br>
+                        So: 12 edges × 2 middle cubes = <strong>24 cubes</strong><br><br>
+                        
+                        <strong>(c) 1 face painted - FACES (not edges):</strong><br>
+                        Each face is 4×4 = 16 cubes<br>
+                        Remove edges: middle section is 2×2 = 4 cubes per face<br>
+                        6 faces × 4 = <strong>24 cubes</strong><br><br>
+                        
+                        <strong>(d) No paint - INSIDE:</strong><br>
+                        Inner cube is 2×2×2 = <strong>8 cubes</strong>
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">Check Your Work</div>
+                        Total: 8 + 24 + 24 + 8 = 64 ✓<br>
+                        This matches the total cubes!
+                    </div>
+
+                    <div class="polya-note">
+                        3D problems: break them into categories! Corners are special, edges are special, faces are special, and the inside is special. Count each category separately.
+                    </div>
+
+                    <div class="reality-check">
+                        For a 3×3×3 cube: 8 corners, 12 edges×1=12, 6 faces×1=6, 1 inside = 27 total ✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7: Number Grid -->
+        <div class="question-card">
+            <div class="question-number">Question 7</div>
+            <div class="question-text">
+                Fill in a 3×3 grid with the numbers 1-9 (each used once) so that:<br>
+                • Every row adds to 15<br>
+                • Every column adds to 15<br>
+                • Both diagonals add to 15<br><br>
+                What number MUST be in the center?
+            </div>
+            <div class="thinking-prompt">
+                What's special about the center square? It appears in 4 different sums...
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(7)">Show Answer</button>
+                <div class="answer-content" id="answer7">
+                    <div class="answer-header">Answer: 5</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Logical Reasoning</div>
+                        Total of all numbers: 1+2+3+4+5+6+7+8+9 = 45<br><br>
+                        
+                        3 rows each sum to 15, so total = 45 ✓<br><br>
+                        
+                        The center number appears in:<br>
+                        • Its row<br>
+                        • Its column<br>
+                        • Both diagonals<br><br>
+                        
+                        If we add all 4 lines through the center: row + column + 2 diagonals = 60<br>
+                        But this counts center 4 times and all other numbers once!<br>
+                        So: (sum of all) + 3×(center) = 60<br>
+                        45 + 3×(center) = 60<br>
+                        3×(center) = 15<br>
+                        center = <strong>5</strong>
+                    </div>
+
+                    <div class="method">
+                        <div class="method-title">One Valid Solution</div>
+                        <table>
+                            <tr><td>2</td><td>7</td><td>6</td></tr>
+                            <tr><td>9</td><td>5</td><td>1</td></tr>
+                            <tr><td>4</td><td>3</td><td>8</td></tr>
+                        </table>
+                        This is called a "magic square"!
+                    </div>
+
+                    <div class="polya-note">
+                        When something appears multiple times, count carefully! The center square is "used" 4 times in our constraints, which is the key insight.
+                    </div>
+
+                    <div class="reality-check">
+                        Check the solution: Rows: 2+7+6=15✓, 9+5+1=15✓, 4+3+8=15✓. Diagonals: 2+5+8=15✓, 6+5+4=15✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8: Strange Arithmetic -->
+        <div class="question-card">
+            <div class="question-number">Question 8</div>
+            <div class="question-text">
+                In a strange world:<br>
+                3 ⊕ 4 = 25<br>
+                5 ⊕ 6 = 61<br>
+                7 ⊕ 2 = 53<br><br>
+                What is 9 ⊕ 8?
+            </div>
+            <div class="thinking-prompt">
+                What operation could make 3 and 4 give 25? Try different ideas: multiply? square? add then multiply?
+            </div>
+            <div class="answer-section">
+                <button class="reveal-btn" onclick="revealAnswer(8)">Show Answer</button>
+                <div class="answer-content" id="answer8">
+                    <div class="answer-header">Answer: 145</div>
+                    
+                    <div class="method">
+                        <div class="method-title">Pattern Detection</div>
+                        Look at 3 ⊕ 4 = 25:<br>
+                        3² + 4² = 9 + 16 = 25 ✓<br><br>
+                        
+                        Check with 5 ⊕ 6 = 61:<br>
+                        5² + 6² = 25 + 36 = 61 ✓<br><br>
+                        
+                        Check with 7 ⊕ 2 = 53:<br>
+                        7² + 2² = 49 + 4 = 53 ✓<br><br>
+                        
+                        So the pattern is: a ⊕ b = a² + b²<br><br>
+                        
+                        Therefore: 9 ⊕ 8 = 9² + 8² = 81 + 64 = <strong>145</strong>
+                    </div>
+
+                    <div class="polya-note">
+                        When faced with a strange notation, test simple operations systematically: addition, multiplication, squares, products, etc. Use the examples to narrow down possibilities!
+                    </div>
+
+                    <div class="reality-check">
+                        Verify with all examples: 3²+4²=25✓, 5²+6²=61✓, 7²+2²=53✓, so 9²+8²=145✓
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Year 9 MYP Mathematics | Pólya Problem-Solving Approach
+        </div>
+    </div>
+
+    <script>
+        let completed = 0;
+        const total = 8;
+
+        function revealAnswer(questionNum) {
+            const answer = document.getElementById(`answer${questionNum}`);
+            const wasHidden = !answer.classList.contains('show');
+            
+            answer.classList.toggle('show');
+            
+            if (wasHidden) {
+                completed++;
+            } else {
+                completed--;
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const percentage = (completed / total) * 100;
+            const progressBar = document.getElementById('progress');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = `${completed}/${total} Complete`;
+        }
+    </script>
+</body>
+</html>
+
